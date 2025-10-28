@@ -1,82 +1,40 @@
-VeloType 🕹️ - Joc de Tecleig Multijugador
+# VeloType 🕹️ - Joc de Tecleig Multijugador
 
 Aquest és un projecte d'un joc de tecleig (typing game) multijugador en temps real, construït amb Vue.js 3, Node.js i Socket.IO.
 
-El projecte es divideix en un frontend (client Vue.js) i un backend (servidor Node.js), que es comuniquen en temps real per gestionar un lobby de jugadors, sales i, properament, partides multijugador.
+El projecte es divideix en un **frontend** (client Vue.js) i un **backend** (servidor Node.js), que es comuniquen en temps real per gestionar un lobby de jugadors, sales i, properament, partides multijugador.
 
-🌟 Característiques Actuals
+## 🌟 Característiques Actuals
 
-Frontend Reactiu: Construït amb Vue.js 3 (Composition API).
+* **Frontend Reactiu:** Construït amb **Vue.js 3** (Composition API).
+* **Backend en Temps Real:** Servidor **Node.js** + **Express** amb **Socket.IO**.
+* **Lobby Multijugador:** Els usuaris poden introduir un nom i veure una llista de tots els jugadors connectats a l'instant.
+* **Sistema de Sales (Rooms):**
+  * Els usuaris poden veure una llista de sales actives creades per altres jugadors.
+  * Poden unir-se a una sala existent o crear-ne una de nova.
+* **Motor de Joc (Un Jugador):**
+  * Banc de 10 paraules aleatòries per partida.
+  * Comptadors de **Temps** i **Errors** en temps real.
+  * Lògica de tecleig estricta: no permet avançar si la lletra és incorrecta.
+  * Feedback visual instantani (lletres verdes/vermelles, animació de "tremolor").
+* **Disseny Professional:** Interfície moderna amb efectes de vidre (glassmorphism), gradients i un teclat visual interactiu.
 
-Backend en Temps Real: Servidor Node.js + Express amb Socket.IO.
+## 🛠️ Tech Stack
 
-Lobby Multijugador: Els usuaris poden introduir un nom i veure una llista de tots els jugadors connectats a l'instant.
+| Àrea | Tecnologia | Propòsit | 
+ | ----- | ----- | ----- | 
+| **Frontend** | [Vue.js 3](https://vuejs.org/) | Framework principal per a la UI reactiva. | 
+|  | [Vite](https://vitejs.dev/) | Eina de construcció i servidor de desenvolupament. | 
+|  | [Socket.IO Client](https://socket.io/docs/v4/client-api/) | Per connectar-se al backend en temps real. | 
+| **Backend** | [Node.js](https://nodejs.org/) | Entorn d'execució del servidor. | 
+|  | [Express](https://expressjs.com/) | Framework per crear el servidor HTTP. | 
+|  | [Socket.IO](https://socket.io/) | Per a la comunicació WebSocket (lobby, sales). | 
 
-Sistema de Sales (Rooms):
-
-Els usuaris poden veure una llista de sales actives creades per altres jugadors.
-
-Poden unir-se a una sala existent o crear-ne una de nova.
-
-Motor de Joc (Un Jugador):
-
-Banc de 10 paraules aleatòries per partida.
-
-Comptadors de Temps i Errors en temps real.
-
-Lògica de tecleig estricta: no permet avançar si la lletra és incorrecta.
-
-Feedback visual instantani (lletres verdes/vermelles, animació de "tremolor").
-
-Disseny Professional: Interfície moderna amb efectes de vidre (glassmorphism), gradients i un teclat visual interactiu.
-
-🛠️ Tech Stack
-
-Àrea
-
-Tecnologia
-
-Propòsit
-
-Frontend
-
-Vue.js 3
-
-Framework principal per a la UI reactiva.
-
-
-
-Vite
-
-Eina de construcció i servidor de desenvolupament.
-
-
-
-Socket.IO Client
-
-Per connectar-se al backend en temps real.
-
-Backend
-
-Node.js
-
-Entorn d'execució del servidor.
-
-
-
-Express
-
-Framework per crear el servidor HTTP.
-
-
-
-Socket.IO
-
-Per a la comunicació WebSocket (lobby, sales).
-
-📁 Estructura del Projecte
+## 📁 Estructura del Projecte
 
 El projecte està separat en dues parts principals que s'executen de manera independent:
+
+
 
 joc_multijugador/
 ├── backend/
@@ -84,27 +42,28 @@ joc_multijugador/
 │   └── package.json    # Dependències del backend
 │
 └── frontend/
-    ├── client-joc/     # El projecte Vue.js
-    │   ├── src/
-    │   │   ├── components/
-    │   │   │   └── GameEngine.vue  # El component del joc
-    │   │   ├── services/
-    │   │   │   └── communicationManager.js # Lògica de Socket.IO
-    │   │   ├── App.vue     # Component principal (gestiona vistes)
-    │   │   ├── main.js     # Punt d'entrada de Vue
-    │   │   └── main.css    # Estils globals
-    │   └── package.json    # Dependències del frontend
-    └── ...
+├── client-joc/     # El projecte Vue.js
+│   ├── src/
+│   │   ├── components/
+│   │   │   └── GameEngine.vue  # El component del joc
+│   │   ├── services/
+│   │   │   └── communicationManager.js # Lògica de Socket.IO
+│   │   ├── App.vue     # Component principal (gestiona vistes)
+│   │   ├── main.js     # Punt d'entrada de Vue
+│   │   └── main.css    # Estils globals
+│   └── package.json    # Dependències del frontend
+└── ...
 
 
-🚀 Instal·lació i Execució
+## 🚀 Instal·lació i Execució
 
-Per executar aquest projecte, necessites tenir Node.js (v18 o superior) instal·lat. Hauràs d'executar el backend i el frontend per separat.
+Per executar aquest projecte, necessites tenir **Node.js** (v18 o superior) instal·lat. Hauràs d'executar el backend i el frontend per separat.
 
-1. Backend (Servidor)
+### 1. Backend (Servidor)
 
 Obre un terminal i segueix aquests passos:
 
+```bash
 # 1. Navega a la carpeta del backend
 cd ruta/cap/a/joc_multijugador/backend
 
